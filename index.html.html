@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خُطْوَة | العيادة الرقمية للتحليل السلوكي والنفسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: {
+              950: '#0A0B0D',
+              900: '#111317',
+              800: '#181B21',
+              700: '#232730',
+            },
+            champagne: {
+              200: '#F5E5B8',
+              300: '#E8CE88',
+              400: '#D8B665',
+              500: '#C49D45',
+            },
+            ivory: '#F7F5F0',
+            sand: '#D3CFC7',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      font-size: 16px;
+    }
+    body {
+      background-color: #0A0B0D;
+      color: #F7F5F0;
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    .ambient-top {
+      background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(216, 182, 101, 0.11) 0%, rgba(10, 11, 13, 0) 70%);
+    }
+    .luxury-card {
+      background: #111317;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .luxury-card-featured {
+      background: linear-gradient(180deg, rgba(28, 25, 19, 0.96) 0%, #111317 100%);
+      border: 1px solid rgba(216, 182, 101, 0.45);
+      box-shadow: 0 24px 60px -28px rgba(216, 182, 101, 0.25);
+    }
+    .field {
+      background-color: #0A0B0D;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F7F5F0;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field::placeholder {
+      color: #7D7A74;
+    }
+    .field:focus {
+      outline: none;
+      border-color: #D8B665;
+      box-shadow: 0 0 0 3px rgba(216, 182, 101, 0.15);
+    }
+    .choice-card {
+      background-color: #0A0B0D;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .choice-card:hover {
+      border-color: rgba(216, 182, 101, 0.45);
+    }
+    .choice-card.active {
+      background-color: rgba(216, 182, 101, 0.1);
+      border-color: #D8B665;
+    }
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne-400/30 selection:text-champagne-200">
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-ink-800 border border-champagne-400/40 text-ivory px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne-400 shrink-0"></i>
+      <span id="toast-message">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Minimal Luxury Header -->
+  <header class="sticky top-0 z-40 bg-ink-950/90 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-champagne-400/12 border border-champagne-400/35 flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 17L12 6L19 17" stroke="#D8B665" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="15.5" r="2" fill="#D8B665"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-base text-ivory tracking-tight">خُطْوَة</div>
+          <div class="text-xs text-sand/75">العيادة الرقمية</div>
+        </div>
+      </a>
+
+      <a href="#intake" class="bg-champagne-400 hover:bg-champagne-300 text-ink-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-colors whitespace-nowrap">
+        ابدأ التقييم
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="ambient-top">
+
+    <!-- Focused Hero -->
+    <section class="max-w-3xl mx-auto px-5 pt-16 pb-14 sm:pt-24 sm:pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-400/10 border border-champagne-400/25 text-champagne-300 text-xs sm:text-sm font-medium mb-7">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>مساحة سرية 100% • تحليل سلوكي ونفسي عملي</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold text-ivory leading-[1.35] mb-6">
+        نفكّك مشكلتك <span class="text-champagne-400">بالورقة والقلم</span>..
+        <br class="hidden sm:inline" />
+        بعيداً عن الكلام العام والكلاشيهات.
+      </h1>
+
+      <p class="text-sand text-base sm:text-lg leading-[1.85] max-w-2xl mx-auto mb-10">
+        استشارات سلوكية وعلاقاتية خاصة عبر فويسات واتساب. بتحكي تفاصيلك في وقتك، وتستلم تشخيصاً عميقاً وقرارات عملية واضحة توقف الاستنزاف.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
+        <a href="#intake" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-champagne-400 hover:bg-champagne-300 text-ink-950 font-bold px-8 py-4 rounded-xl text-base transition-colors">
+          <span>ابدأ التقييم المبدئي</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+        <a href="#packages" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink-900 hover:bg-ink-800 border border-white/12 text-ivory font-semibold px-7 py-4 rounded-xl text-base transition-colors">
+          <span>البروتوكولات والأسعار</span>
+        </a>
+      </div>
+
+      <!-- Quiet Luxury Trust Strip -->
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-sand/90 pt-4 border-t border-white/[0.07]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="mic" class="w-4 h-4 text-champagne-400"></i>
+          <span>بدون زوم أو كاميرا</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-audio" class="w-4 h-4 text-champagne-400"></i>
+          <span>ماستر ريكورد ترجعله في أي وقت</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-champagne-400"></i>
+          <span>خصوصية وسرية تامة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ultra-Clear 3-Step Method -->
+    <section class="max-w-4xl mx-auto px-5 py-12 border-t border-white/[0.06]">
+      <div class="text-center mb-9">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivory">إزاي بنشتغل في خُطْوَة؟</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="text-champagne-400 font-bold text-sm mb-2.5">01 — التقييم المبدئي</div>
+          <p class="text-sand text-base leading-relaxed">
+            بتملأ النموذج تحت في دقيقتين وتبعته على واتساب، وبنحددلك أنسب بروتوكول لحالتك.
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="text-champagne-400 font-bold text-sm mb-2.5">02 — التفريغ والتحليل</div>
+          <p class="text-sand text-base leading-relaxed">
+            بعد فتح الفايل، بتبعت فويساتك براحتك، وبقعد أفكّك كل تفصيلة ونمط بالورقة والقلم.
+          </p>
+        </div>
+
+        <div class="luxury-card rounded-2xl p-6">
+          <div class="text-champagne-400 font-bold text-sm mb-2.5">03 — الماستر ريكورد</div>
+          <p class="text-sand text-base leading-relaxed">
+            خلال 48 لـ 72 ساعة بتستلم تحليل صوتي مفصل وخطة تحرك عملية توقف الاستنزاف.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="max-w-4xl mx-auto px-5 py-14 border-t border-white/[0.06]">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivory mb-2.5">البروتوكولات والأسعار</h2>
+        <p class="text-sand text-base">اختر مكان إقامتك الحالي لعرض الأسعار وطرق التحويل.</p>
+      </div>
+
+      <!-- Region Switcher -->
+      <div class="flex justify-center mb-9">
+        <div class="inline-flex p-1.5 rounded-2xl bg-ink-900 border border-white/10 gap-1.5">
+          <button id="region-eg-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-champagne-400 text-ink-950">
+            داخل مصر (ج.م)
+          </button>
+          <button id="region-intl-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-sand hover:text-ivory">
+            خارج مصر / دولي ($)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Clean Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        <!-- Fast -->
+        <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-ivory mb-1.5">التقييم السريع والحاسم</h3>
+            <p class="text-sm text-sand/85 mb-5">لموقف محدد أو حيرة عاجلة محتاجة قرار واضح.</p>
+            <div class="flex items-baseline gap-1.5 pb-5 mb-5 border-b border-white/[0.08]">
+              <span id="price-fast" class="text-3xl font-bold text-champagne-400">600</span>
+              <span class="currency-label text-sm text-sand">جنيه مصري</span>
+            </div>
+            <ul class="space-y-3 text-sm text-sand mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>تشخيص فوري لثغرات الموقف الحرج.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>ماستر ريكورد صوتي وقرار تنفيذي واضح.</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-sand/55">
+                <i data-lucide="minus" class="w-4 h-4 mt-1 shrink-0"></i>
+                <span>بدون ملف PDF أو متابعة أسبوعية.</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-select-pkg="fast" class="pkg-select-btn w-full py-3 rounded-xl border border-champagne-400/40 text-champagne-300 hover:bg-champagne-400 hover:text-ink-950 font-bold text-sm transition-colors">
+            اختيار التقييم السريع
+          </button>
+        </div>
+
+        <!-- Full (Featured) -->
+        <div class="luxury-card-featured rounded-2xl p-6 flex flex-col justify-between relative">
+          <div class="absolute -top-3 right-6 bg-champagne-400 text-ink-950 text-xs font-bold px-3.5 py-1 rounded-full">
+            الأكثر طلباً
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-ivory mb-1.5 mt-1">بروتوكول خُطْوَة الشامل</h3>
+            <p class="text-sm text-sand mb-5">للمشاكل المتكررة اللي محتاجة تفكيك جذور وخطة تعافي.</p>
+            <div class="flex items-baseline gap-1.5 pb-5 mb-5 border-b border-champagne-400/20">
+              <span id="price-full" class="text-3xl font-bold text-champagne-400">2,000</span>
+              <span class="currency-label text-sm text-sand">جنيه مصري</span>
+            </div>
+            <ul class="space-y-3 text-sm text-ivory/90 mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>تفكيك كامل للأزمة وجذور النمط السلوكي.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>جلسة استشارية لوضع استراتيجية التحرك.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>خطة تعافي مكتوبة PDF خاصة بملفك.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>متابعة أسبوعية لمدة شهر كامل.</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-select-pkg="full" class="pkg-select-btn w-full py-3 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-ink-950 font-bold text-sm transition-colors">
+            اختيار البروتوكول الشامل
+          </button>
+        </div>
+
+        <!-- VIP -->
+        <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-ivory mb-1.5">إعادة الهيكلة السلوكية VIP</h3>
+            <p class="text-sm text-sand/85 mb-5">مرافقة استشارية لصيقة ويومية لمدة شهر كامل.</p>
+            <div class="flex items-baseline gap-1.5 pb-5 mb-5 border-b border-white/[0.08]">
+              <span id="price-vip" class="text-3xl font-bold text-champagne-400">6,000</span>
+              <span class="currency-label text-sm text-sand">جنيه مصري</span>
+            </div>
+            <ul class="space-y-3 text-sm text-sand mb-7">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>4 جلسات استشارية مكثفة على مدار الشهر.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>تحديث مستمر للبروتوكول حسب المواقف.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-champagne-400 mt-1 shrink-0"></i>
+                <span>متابعة مباشرة ويومية خطوة بخطوة.</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-select-pkg="vip" class="pkg-select-btn w-full py-3 rounded-xl border border-champagne-400/40 text-champagne-300 hover:bg-champagne-400 hover:text-ink-950 font-bold text-sm transition-colors">
+            اختيار برنامج VIP
+          </button>
+        </div>
+      </div>
+
+      <!-- Payment Info -->
+      <div class="mt-6 luxury-card rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+        <span class="text-sand font-medium">طرق التحويل المتاحة:</span>
+        <span id="payment-methods-text" class="text-champagne-300 font-semibold text-center sm:text-left">
+          فودافون كاش (Vodafone Cash) • إنستا باي (InstaPay)
+        </span>
+      </div>
+    </section>
+
+    <!-- Simplified 2-Step Intake Form -->
+    <section id="intake" class="max-w-2xl mx-auto px-5 py-14 border-t border-white/[0.06]">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivory mb-2">ابدأ التقييم المبدئي</h2>
+        <p class="text-sand text-base">خطوتان فقط — ملفك بيوصلنا فوراً وبسرية تامة، وبنتواصل معاك على واتساب خلال ساعات.</p>
+      </div>
+
+      <div class="luxury-card rounded-3xl p-6 sm:p-8">
+        <!-- Simple 2-Step Progress -->
+        <div id="stepper-header" class="mb-7">
+          <div class="flex items-center justify-between text-sm font-semibold mb-2.5">
+            <span id="step-label" class="text-champagne-400">الخطوة 1 من 2 — بياناتك وتفاصيل الموقف</span>
+            <span id="step-percent" class="text-sand/80">50%</span>
+          </div>
+          <div class="w-full h-1.5 bg-ink-950 rounded-full overflow-hidden">
+            <div id="step-bar" class="h-full bg-champagne-400 rounded-full transition-all duration-300" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <!-- Inline Error -->
+        <div id="form-error" class="hidden mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-sm flex items-center gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span id="form-error-text">يرجى استكمال الحقول المطلوبة.</span>
+        </div>
+
+        <form id="intake-form" novalidate>
+          <!-- STEP 1: Basics + Case -->
+          <div id="step-1" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-sm font-semibold text-ivory mb-2">الاسم الأول <span class="text-champagne-400">*</span></label>
+                <input id="client-name" type="text" placeholder="مثال: سارة / أحمد" class="field w-full px-4 py-3 rounded-xl" />
+              </div>
+              <div>
+                <label for="client-age" class="block text-sm font-semibold text-ivory mb-2">السن <span class="text-champagne-400">*</span></label>
+                <input id="client-age" type="number" min="15" max="90" placeholder="مثال: 28" class="field w-full px-4 py-3 rounded-xl" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-ivory mb-2">الإقامة الحالية <span class="text-champagne-400">*</span></label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-form-region="eg" class="form-region-btn choice-card active py-3 px-3 rounded-xl text-sm font-semibold text-ivory">داخل مصر</button>
+                  <button type="button" data-form-region="intl" class="form-region-btn choice-card py-3 px-3 rounded-xl text-sm font-semibold text-ivory">خارج مصر</button>
+                </div>
+              </div>
+              <div>
+                <label for="client-city" class="block text-sm font-semibold text-ivory mb-2">البلد أو المدينة <span class="text-champagne-400">*</span></label>
+                <input id="client-city" type="text" placeholder="القاهرة، الرياض، ميلانو..." class="field w-full px-4 py-3 rounded-xl" />
+              </div>
+            </div>
+
+            <div>
+              <label for="client-whatsapp" class="block text-sm font-semibold text-ivory mb-2">رقم الواتساب بكود الدولة <span class="text-champagne-400">*</span></label>
+              <input id="client-whatsapp" type="tel" dir="ltr" placeholder="+20 10... / +966 5... / +39..." class="field w-full px-4 py-3 rounded-xl text-left" />
+            </div>
+
+            <div>
+              <label for="client-issue" class="block text-sm font-semibold text-ivory mb-2">
+                إيه الموقف العاجل أو النمط اللي جايب آخرك؟ <span class="text-champagne-400">*</span>
+              </label>
+              <textarea id="client-issue" rows="3" placeholder="احكي بوضوح آخر موقف حصل أو المشكلة اللي بتتكرر معاك..." class="field w-full px-4 py-3 rounded-xl leading-relaxed resize-y"></textarea>
+            </div>
+
+            <div>
+              <label for="client-goal" class="block text-sm font-semibold text-ivory mb-2">
+                إيه النتيجة اللي مستنيها من الاستشارة؟ <span class="text-champagne-400">*</span>
+              </label>
+              <textarea id="client-goal" rows="2" placeholder="مثال: أفهم السبب، آخد قرار حاسم، أوقف الاستنزاف..." class="field w-full px-4 py-3 rounded-xl leading-relaxed resize-y"></textarea>
+            </div>
+
+            <button id="to-step-2" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-champagne-400 hover:bg-champagne-300 text-ink-950 font-bold py-4 rounded-xl text-base transition-colors">
+              <span>التالي: اختيار البروتوكول</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- STEP 2: Protocol + Send -->
+          <div id="step-2" class="hidden space-y-5">
+            <div>
+              <label class="block text-sm font-semibold text-ivory mb-3">اختر البروتوكول المناسب ليك</label>
+              <div class="space-y-2.5">
+                <button type="button" data-form-pkg="unsure" class="form-pkg-btn choice-card active w-full p-4 rounded-xl text-right flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-sm sm:text-base text-ivory">لسه مش متأكد — قيّم حالتي ورشّحلي الأنسب</div>
+                    <div class="text-xs sm:text-sm text-sand/80 mt-0.5">بنقرأ حالتك الأول ونقولك أنسب خيار قبل أي التزام.</div>
+                  </div>
+                  <span class="text-xs font-bold text-champagne-400 shrink-0">تقييم أولاً</span>
+                </button>
+
+                <button type="button" data-form-pkg="fast" class="form-pkg-btn choice-card w-full p-4 rounded-xl text-right flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-sm sm:text-base text-ivory">التقييم السريع والحاسم</div>
+                    <div class="text-xs sm:text-sm text-sand/80 mt-0.5">تشخيص فوري للموقف + ماستر ريكورد وقرار تنفيذي.</div>
+                  </div>
+                  <span id="form-price-fast" class="text-sm font-bold text-champagne-400 shrink-0">600 ج.م</span>
+                </button>
+
+                <button type="button" data-form-pkg="full" class="form-pkg-btn choice-card w-full p-4 rounded-xl text-right flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-sm sm:text-base text-ivory">بروتوكول خُطْوَة الشامل</div>
+                    <div class="text-xs sm:text-sm text-sand/80 mt-0.5">تفكيك كامل + خطة مكتوبة PDF + متابعة أسبوعية لشهر.</div>
+                  </div>
+                  <span id="form-price-full" class="text-sm font-bold text-champagne-400 shrink-0">2,000 ج.م</span>
+                </button>
+
+                <button type="button" data-form-pkg="vip" class="form-pkg-btn choice-card w-full p-4 rounded-xl text-right flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-bold text-sm sm:text-base text-ivory">إعادة الهيكلة السلوكية VIP</div>
+                    <div class="text-xs sm:text-sm text-sand/80 mt-0.5">4 جلسات مكثفة + متابعة يومية لمدة شهر كامل.</div>
+                  </div>
+                  <span id="form-price-vip" class="text-sm font-bold text-champagne-400 shrink-0">6,000 ج.م</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-3 p-4 rounded-xl bg-ink-950 border border-white/10 cursor-pointer select-none">
+              <input id="client-commit" type="checkbox" class="mt-1 w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0" />
+              <span class="text-sm text-sand leading-relaxed">
+                أنا جاهز أواجه الحقيقة بوضوح، ومستعد ألتزم بالخطوات العملية بعد التقييم.
+              </span>
+            </label>
+
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-1">
+              <button id="back-to-1" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink-800 hover:bg-ink-700 border border-white/10 text-ivory font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>السابق</span>
+              </button>
+              <button id="submit-intake" type="submit" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-champagne-400 hover:bg-champagne-300 disabled:opacity-60 disabled:cursor-not-allowed text-ink-950 font-bold px-7 py-3.5 rounded-xl text-base transition-colors">
+                <span id="submit-btn-text">إرسال ملف التقييم الآن</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Result Screen -->
+        <div id="intake-result" class="hidden space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 id="result-title" class="text-lg font-bold text-ivory">تم استلام ملف التقييم بنجاح</h3>
+              <p id="result-subtitle" class="text-sm text-sand">ملفك وصل للعيادة وبنراجعه دلوقتي، وهنتواصل معاك على واتساب خلال ساعات.</p>
+            </div>
+          </div>
+
+          <div class="bg-ink-950 border border-white/10 rounded-2xl p-4">
+            <pre id="summary-preview" class="text-sm text-ivory/90 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a id="whatsapp-send-link" href="#" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-4 rounded-xl text-base transition-colors">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>مراسلة العيادة على واتساب (اختياري)</span>
+            </a>
+            <button id="copy-summary-btn" type="button" class="inline-flex items-center justify-center gap-2 bg-ink-800 hover:bg-ink-700 border border-white/10 text-ivory font-semibold px-5 py-4 rounded-xl text-sm transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-champagne-400"></i>
+              <span>نسخ النص</span>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-ink-950/80 border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs sm:text-sm text-sand/90">
+            <span>لو حابب تبعتلنا مباشرة من تطبيق واتساب (أو فاتح من تيك توك)، رقم العيادة:</span>
+            <button id="copy-phone-btn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ink-800 hover:bg-ink-700 border border-champagne-400/30 text-champagne-300 font-semibold shrink-0 transition-colors">
+              <span dir="ltr">+968 7722 1836</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="text-center">
+            <button id="edit-intake-btn" type="button" class="text-sm text-sand/80 hover:text-champagne-300 underline underline-offset-4 transition-colors">
+              تعديل البيانات
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean FAQ -->
+    <section id="faq" class="max-w-2xl mx-auto px-5 py-14 border-t border-white/[0.06]">
+      <h2 class="text-2xl sm:text-3xl font-bold text-ivory text-center mb-8">أسئلة شائعة</h2>
+
+      <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-5 text-right flex items-center justify-between gap-4 font-semibold text-base text-ivory">
+            <span>هل الاستشارة مكالمة زوم وكاميرا ولا فويسات؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-champagne-400 transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div class="faq-body">
+            <div class="overflow-hidden">
+              <p class="pb-5 text-sm sm:text-base text-sand leading-relaxed">
+                الشغل كله فويسات واتساب منظمة بدون زوم أو كاميرا. بتحكي براحتك في الوقت اللي يناسبك، وببعتلك تحليل صوتي مفصل ("ماستر ريكورد") ترجعله في أي وقت.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-5 text-right flex items-center justify-between gap-4 font-semibold text-base text-ivory">
+            <span>التحليل بياخد وقت قد إيه بعد فتح الفايل؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-champagne-400 transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div class="faq-body">
+            <div class="overflow-hidden">
+              <p class="pb-5 text-sm sm:text-base text-sand leading-relaxed">
+                تجهيز التشخيص الكامل والماستر ريكورد بياخد من 48 إلى 72 ساعة عمل عشان كل تفصيلة تتفكّك بدقة.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-5 text-right flex items-center justify-between gap-4 font-semibold text-base text-ivory">
+            <span>مش عارف أختار أنهي بروتوكول؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-champagne-400 transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div class="faq-body">
+            <div class="overflow-hidden">
+              <p class="pb-5 text-sm sm:text-base text-sand leading-relaxed">
+                اختار "لسه مش متأكد — قيّم حالتي ورشّحلي الأنسب" في النموذج فوق، وبنرشّحلك الخيار الأنسب لوضعك قبل أي خطوة.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-5 text-right flex items-center justify-between gap-4 font-semibold text-base text-ivory">
+            <span>إزاي بيتم الدفع من داخل أو خارج مصر؟</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-champagne-400 transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div class="faq-body">
+            <div class="overflow-hidden">
+              <p class="pb-5 text-sm sm:text-base text-sand leading-relaxed">
+                داخل مصر عبر فودافون كاش أو إنستا باي. ومن خارج مصر عبر Wise أو Revolut أو Paysend أو Western Union.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/[0.06] bg-ink-950 py-8">
+    <div class="max-w-4xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-sand/75">
+      <div class="font-semibold text-ivory">العيادة الرقمية | خُطْوَة</div>
+      <a href="https://api.whatsapp.com/send?phone=96877221836" class="inline-flex items-center gap-2 hover:text-champagne-300 transition-colors">
+        <i data-lucide="message-circle" class="w-4 h-4 text-champagne-400"></i>
+        <span dir="ltr">+968 7722 1836</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '96877221836';
+      const WEB3FORMS_KEY = '7410bc99-86c1-44f1-8f97-dda2bba8319c';
+
+      const PRICING = {
+        eg: {
+          currency: 'جنيه مصري',
+          fast: '600',
+          full: '2,000',
+          vip: '6,000',
+          payments: 'فودافون كاش (Vodafone Cash) • إنستا باي (InstaPay)',
+          regionLabel: 'داخل مصر',
+        },
+        intl: {
+          currency: 'دولار (USD)',
+          fast: '$40',
+          full: '$100',
+          vip: '$250',
+          payments: 'Wise • Revolut • Paysend • Western Union',
+          regionLabel: 'خارج مصر / دولي',
+        },
+      };
+
+      const PKG_NAMES = {
+        unsure: 'تقييم مبدئي (رشّحلي الأنسب)',
+        fast: 'جلسة التقييم السريع والحاسم',
+        full: 'بروتوكول خُطْوَة الشامل',
+        vip: 'برنامج إعادة الهيكلة السلوكية VIP',
+      };
+
+      const state = {
+        region: 'eg',
+        step: 1,
+        pkg: 'unsure',
+        lastSummary: '',
+      };
+
+      const regionEgBtn = document.getElementById('region-eg-btn');
+      const regionIntlBtn = document.getElementById('region-intl-btn');
+      const priceFast = document.getElementById('price-fast');
+      const priceFull = document.getElementById('price-full');
+      const priceVip = document.getElementById('price-vip');
+      const currencyLabels = document.querySelectorAll('.currency-label');
+      const paymentMethodsText = document.getElementById('payment-methods-text');
+
+      const formPriceFast = document.getElementById('form-price-fast');
+      const formPriceFull = document.getElementById('form-price-full');
+      const formPriceVip = document.getElementById('form-price-vip');
+
+      const formRegionBtns = document.querySelectorAll('.form-region-btn');
+      const pkgSelectBtns = document.querySelectorAll('.pkg-select-btn');
+      const formPkgBtns = document.querySelectorAll('.form-pkg-btn');
+
+      const step1El = document.getElementById('step-1');
+      const step2El = document.getElementById('step-2');
+      const stepLabel = document.getElementById('step-label');
+      const stepPercent = document.getElementById('step-percent');
+      const stepBar = document.getElementById('step-bar');
+      const stepperHeader = document.getElementById('stepper-header');
+
+      const formEl = document.getElementById('intake-form');
+      const resultEl = document.getElementById('intake-result');
+      const formError = document.getElementById('form-error');
+      const formErrorText = document.getElementById('form-error-text');
+
+      const nameInput = document.getElementById('client-name');
+      const ageInput = document.getElementById('client-age');
+      const cityInput = document.getElementById('client-city');
+      const whatsappInput = document.getElementById('client-whatsapp');
+      const submitBtn = document.getElementById('submit-intake');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const resultTitle = document.getElementById('result-title');
+      const resultSubtitle = document.getElementById('result-subtitle');
+      const issueInput = document.getElementById('client-issue');
+      const goalInput = document.getElementById('client-goal');
+      const commitInput = document.getElementById('client-commit');
+
+      const summaryPreview = document.getElementById('summary-preview');
+      const whatsappSendLink = document.getElementById('whatsapp-send-link');
+      const copySummaryBtn = document.getElementById('copy-summary-btn');
+      const copyPhoneBtn = document.getElementById('copy-phone-btn');
+      const editIntakeBtn = document.getElementById('edit-intake-btn');
+
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        }, 2600);
+      }
+
+      function showError(msg) {
+        formErrorText.textContent = msg;
+        formError.classList.remove('hidden');
+      }
+
+      function hideError() {
+        formError.classList.add('hidden');
+      }
+
+      function setRegion(region) {
+        state.region = region;
+        const cfg = PRICING[region];
+
+        if (region === 'eg') {
+          regionEgBtn.classList.add('bg-champagne-400', 'text-ink-950');
+          regionEgBtn.classList.remove('text-sand');
+          regionIntlBtn.classList.remove('bg-champagne-400', 'text-ink-950');
+          regionIntlBtn.classList.add('text-sand');
+        } else {
+          regionIntlBtn.classList.add('bg-champagne-400', 'text-ink-950');
+          regionIntlBtn.classList.remove('text-sand');
+          regionEgBtn.classList.remove('bg-champagne-400', 'text-ink-950');
+          regionEgBtn.classList.add('text-sand');
+        }
+
+        priceFast.textContent = cfg.fast;
+        priceFull.textContent = cfg.full;
+        priceVip.textContent = cfg.vip;
+        currencyLabels.forEach((el) => {
+          el.textContent = cfg.currency;
+        });
+        paymentMethodsText.textContent = cfg.payments;
+
+        formPriceFast.textContent = region === 'eg' ? '600 ج.م' : '$40';
+        formPriceFull.textContent = region === 'eg' ? '2,000 ج.م' : '$100';
+        formPriceVip.textContent = region === 'eg' ? '6,000 ج.م' : '$250';
+
+        formRegionBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.formRegion === region);
+        });
+      }
+
+      function setSelectedPackage(pkgKey) {
+        state.pkg = pkgKey;
+        formPkgBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.formPkg === pkgKey);
+        });
+      }
+
+      function goToStep(stepNum) {
+        hideError();
+        state.step = stepNum;
+        step1El.classList.toggle('hidden', stepNum !== 1);
+        step2El.classList.toggle('hidden', stepNum !== 2);
+
+        if (stepNum === 1) {
+          stepLabel.textContent = 'الخطوة 1 من 2 — بياناتك وتفاصيل الموقف';
+          stepPercent.textContent = '50%';
+          stepBar.style.width = '50%';
+        } else {
+          stepLabel.textContent = 'الخطوة 2 من 2 — اختيار البروتوكول والإرسال';
+          stepPercent.textContent = '100%';
+          stepBar.style.width = '100%';
+        }
+      }
+
+      function getPackagePriceText(pkgKey) {
+        if (pkgKey === 'unsure') return '';
+        const cfg = PRICING[state.region];
+        return state.region === 'eg' ? ` (${cfg[pkgKey]} ج.م)` : ` (${cfg[pkgKey]})`;
+      }
+
+      function buildSummary() {
+        const name = nameInput.value.trim();
+        const age = ageInput.value.trim();
+        const city = cityInput.value.trim();
+        const phone = whatsappInput.value.trim();
+        const issue = issueInput.value.trim();
+        const goal = goalInput.value.trim();
+        const regionLabel = PRICING[state.region].regionLabel;
+        const pkgLine = `${PKG_NAMES[state.pkg]}${getPackagePriceText(state.pkg)}`;
+
+        return [
+          'أهلاً بالعيادة الرقمية | خُطْوَة',
+          'ده ملف التقييم المبدئي الخاص بيا:',
+          '',
+          `• الاسم: ${name}`,
+          `• السن: ${age}`,
+          `• رقم الواتساب: ${phone}`,
+          `• مكان الإقامة: ${city} (${regionLabel})`,
+          `• البروتوكول: ${pkgLine}`,
+          '',
+          `• الموقف العاجل / النمط:\n${issue}`,
+          '',
+          `• النتيجة المطلوبة:\n${goal}`,
+        ].join('\n');
+      }
+
+      regionEgBtn.addEventListener('click', () => setRegion('eg'));
+      regionIntlBtn.addEventListener('click', () => setRegion('intl'));
+
+      formRegionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setRegion(btn.dataset.formRegion));
+      });
+
+      pkgSelectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSelectedPackage(btn.dataset.selectPkg);
+          document.getElementById('intake').scrollIntoView({ behavior: 'smooth' });
+          showToast('تم تحديد البروتوكول في نموذج التقييم');
+        });
+      });
+
+      formPkgBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setSelectedPackage(btn.dataset.formPkg));
+      });
+
+      document.getElementById('to-step-2').addEventListener('click', () => {
+        if (!nameInput.value.trim() || !ageInput.value.trim() || !cityInput.value.trim() || !whatsappInput.value.trim() || !issueInput.value.trim() || !goalInput.value.trim()) {
+          showError('يرجى استكمال الاسم والسن والبلد ورقم الواتساب وتفاصيل الموقف والنتيجة المطلوبة.');
+          return;
+        }
+        goToStep(2);
+      });
+
+      document.getElementById('back-to-1').addEventListener('click', () => goToStep(1));
+
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!commitInput.checked) {
+          showError('يرجى التأكيد على جاهزيتك للمواجهة والالتزام بالخطوات العملية.');
+          return;
+        }
+        hideError();
+
+        const summary = buildSummary();
+        state.lastSummary = summary;
+        summaryPreview.textContent = summary;
+        whatsappSendLink.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(summary)}`;
+
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'جاري إرسال ملفك...';
+
+        let sentOk = false;
+        try {
+          const payload = {
+            access_key: WEB3FORMS_KEY,
+            subject: `ملف تقييم جديد — ${nameInput.value.trim()} (${cityInput.value.trim()})`,
+            from_name: 'العيادة الرقمية | خُطْوَة',
+            'الاسم': nameInput.value.trim(),
+            'السن': ageInput.value.trim(),
+            'رقم الواتساب': whatsappInput.value.trim(),
+            'مكان الإقامة': `${cityInput.value.trim()} (${PRICING[state.region].regionLabel})`,
+            'البروتوكول المختار': `${PKG_NAMES[state.pkg]}${getPackagePriceText(state.pkg)}`,
+            'الموقف العاجل / النمط': issueInput.value.trim(),
+            'النتيجة المطلوبة': goalInput.value.trim(),
+          };
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          sentOk = Boolean(res.ok && data && data.success);
+        } catch (err) {
+          sentOk = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'إرسال ملف التقييم الآن';
+        }
+
+        if (sentOk) {
+          resultTitle.textContent = 'تم استلام ملف التقييم بنجاح';
+          resultSubtitle.textContent = 'ملفك وصل للعيادة وبنراجعه دلوقتي، وهنتواصل معاك على واتساب خلال ساعات.';
+          showToast('تم إرسال ملفك بنجاح للعيادة');
+        } else {
+          resultTitle.textContent = 'ملفك جاهز للإرسال على واتساب';
+          resultSubtitle.textContent = 'تعذر الإرسال التلقائي حالياً — انسخ النص تحت وابعته لينا مباشرة على واتساب.';
+          showToast('يمكنك نسخ الملف وإرساله على واتساب');
+        }
+
+        formEl.classList.add('hidden');
+        stepperHeader.classList.add('hidden');
+        resultEl.classList.remove('hidden');
+      });
+
+      editIntakeBtn.addEventListener('click', () => {
+        resultEl.classList.add('hidden');
+        formEl.classList.remove('hidden');
+        stepperHeader.classList.remove('hidden');
+        goToStep(1);
+      });
+
+      copySummaryBtn.addEventListener('click', () => {
+        const text = state.lastSummary;
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('تم نسخ ملخص الحالة بنجاح'),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      copyPhoneBtn.addEventListener('click', () => {
+        const phone = '+96877221836';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).then(
+            () => showToast('تم نسخ رقم الواتساب: +96877221836'),
+            () => fallbackCopy(phone)
+          );
+        } else {
+          fallbackCopy(phone);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('تم نسخ ملخص الحالة بنجاح');
+        } catch (err) {
+          showToast('يمكنك تحديد النص ونسخه يدوياً');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      setRegion('eg');
+      setSelectedPackage('unsure');
+    })();
+  </script>
+</body>
+</html>
